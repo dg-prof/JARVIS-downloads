@@ -5,6 +5,22 @@ The Worker serves only `public-site/` and always runs before static assets.
 and session-version invalidation use strongly consistent state; Cloudflare KV
 is intentionally not used for authentication state.
 
+## Automated deployments
+
+The GitHub Actions workflow at `.github/workflows/deploy-cloudflare.yml`
+deploys from `main` when `cloudflare/`, `public-site/`, or `wrangler.jsonc`
+changes. It can also be started manually with **Actions > Deploy protected
+site > Run workflow**. The workflow requires the repository Actions secret
+`CLOUDFLARE_API_TOKEN`; use a narrowly scoped Cloudflare token and rotate it if
+it is exposed or before it expires. The deployment credential is separate
+from the Worker runtime secrets below.
+
+A successful deployment alone does not make the site ready for visitors. The
+Worker fails closed until its runtime secrets are configured and the owner
+sets the first visitor password.
+
+## Manual deployment
+
 Deploy with Wrangler from the repository root:
 
 ```powershell
