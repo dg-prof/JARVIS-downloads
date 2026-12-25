@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Download J.A.R.V.I.S., a local Windows companion for your own AI model and computer.">
+    <meta name="theme-color" content="#07131d">
+    <title>J.A.R.V.I.S. â€” Your local AI companion</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", Inter, system-ui, sans-serif;
+        color: #edf7ff;
+        background: #05080d;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: radial-gradient(circle at 75% 5%, #102333 0, #05080d 42rem); }
+      a { color: #70dbff; }
+      a:focus-visible { outline: 2px solid #70dbff; outline-offset: 4px; }
+      .page { width: min(1050px, calc(100% - 40px)); margin: 0 auto; }
+      header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; border-bottom: 1px solid #ffffff1b; }
+      .brand { color: #edf7ff; font-weight: 800; letter-spacing: .16em; text-decoration: none; }
+      .release-link { font-size: .9rem; }
+      main { padding: 72px 0 56px; }
+      .eyebrow { color: #70dbff; font-size: .75rem; font-weight: 800; letter-spacing: .18em; }
+      h1 { max-width: 780px; margin: 16px 0; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; letter-spacing: -.055em; }
+      .intro { max-width: 720px; color: #b4c5d2; font-size: 1.15rem; line-height: 1.7; }
+      .actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 16px; }
+      .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid #70dbff; border-radius: 9px; color: #07131d; background: #70dbff; font-weight: 800; text-decoration: none; }
+      .button.secondary { color: #70dbff; background: transparent; }
+      .fine-print { color: #91a5b4; font-size: .85rem; line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 52px; }
+      article { padding: 22px; border: 1px solid #ffffff1b; border-radius: 14px; background: #0b121bd9; }
+      h2 { margin: 0 0 10px; font-size: 1.1rem; }
+      article p, li { color: #b4c5d2; line-height: 1.65; }
+      ul { padding-left: 20px; }
+      .security { margin-top: 20px; border-color: #70dbff55; }
+      footer { padding: 24px 0 36px; border-top: 1px solid #ffffff1b; color: #91a5b4; font-size: .85rem; line-height: 1.6; }
+      @media (max-width: 650px) {
+        header { align-items: flex-start; gap: 16px; }
+        .grid { grid-template-columns: 1fr; }
+        main { padding-top: 48px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="./" aria-label="JARVIS home">J.A.R.V.I.S.</a>
+        <a class="release-link" href="https://github.com/dg-prof/JARVIS-downloads/releases">Releases and updates</a>
+      </header>
+
+      <main>
+        <span class="eyebrow">LOCAL WINDOWS COMPANION</span>
+        <h1>Your AI.<br>Your computer.<br>Your control.</h1>
+        <p class="intro">
+          J.A.R.V.I.S. gives you a chat and voice interface for an AI model you
+          configure on your own Windows computer. The companion runs locally;
+          this website only provides downloads and release information.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://github.com/dg-prof/JARVIS-downloads/releases/latest/download/JARVIS-Windows.zip">
+            Download for Windows
+          </a>
+          <a class="button secondary" href="https://github.com/dg-prof/JARVIS-downloads/releases/latest/download/JARVIS-Windows.zip.sha256">
+            Download SHA-256 checksum
+          </a>
+        </div>
+        <p class="fine-print">
+          Portable ZIP for 64-bit Windows. Extract it to a folder you control,
+          then run <strong>Start-JARVIS.cmd</strong>. Verify the checksum before
+          running the unsigned download. See the release notes for changes.
+        </p>
+
+        <section class="grid" aria-label="Features and requirements">
+          <article>
+            <h2>Use your own AI</h2>
+            <p>
+              Connect a local Ollama model for on-device inference, or explicitly
+              configure a compatible HTTPS API provider. Models and API
+              credentials are not bundled; each user configures their own.
+            </p>
+          </article>
+          <article>
+            <h2>Voice and language</h2>
+            <p>
+              Use the chat interface or optionally enable the microphone with
+              your permission. Local speech features support English, Tamil,
+              and Tanglish input; voice models are installed separately.
+            </p>
+          </article>
+          <article>
+            <h2>PC actions require approval</h2>
+            <p>
+              The companion can request a small set of approved desktop
+              actions. Each action requires your confirmation; arbitrary shell
+              commands and unrestricted remote control are not supported.
+            </p>
+          </article>
+          <article>
+            <h2>What you need</h2>
+            <ul>
+              <li>64-bit Windows and Microsoft Edge WebView2 Runtime</li>
+              <li>Ollama and your chosen model for local AI</li>
+              <li>Optional local speech models for voice features</li>
+            </ul>
+          </article>
+        </section>
+
+        <article class="security">
+          <h2>Designed to stay on your computer</h2>
+          <p>
+            The companion API binds to <code>127.0.0.1</code>. This public page
+            cannot access your files, microphone, models, or desktop. The local
+            API requires your session password. Saved notes, tasks, and retained
+            conversation memory are encrypted on your computer; Windows API
+            credentials are protected for your Windows account. Optional
+            external AI APIs receive sanitized text only when you choose and
+            configure one; with a local Ollama model, prompts stay on your
+            device. Microphone access requires separate permission, and audio
+            is kept in memory only. Sensitive PC actions still require your
+            approval.
+          </p>
+        </article>
+      </main>
+
+      <footer>
+        J.A.R.V.I.S. checks public releases weekly while the companion is open
+        and asks you to review updates. Updates are never installed silently.
+        Downloads are unsigned; verify the SHA-256 checksum listed with each
+        release before running them.
+      </footer>
+    </div>
+  </body>
+</html>
